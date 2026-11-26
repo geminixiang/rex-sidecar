@@ -14,7 +14,7 @@ command -v rex >/dev/null 2>&1 || die "rex not found. Install Rex first: https:/
 command -v git >/dev/null 2>&1 || die "git not found"
 
 missing=""
-for pair in yazi:yazi ya:yazi nvim:neovim jq:jq; do
+for pair in yazi:yazi ya:yazi bat:bat jq:jq; do
   cmd=${pair%%:*}
   pkg=${pair#*:}
   command -v "$cmd" >/dev/null 2>&1 || case " $missing " in *" $pkg "*) ;; *) missing="$missing $pkg" ;; esac
