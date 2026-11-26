@@ -1,0 +1,4 @@
+[[mgr.prepend_keymap]]
+on = "@"
+run = 'shell --orphan -- "$REX_SIDECAR_SEND" %s'
+desc = "Send selected files to the agent"

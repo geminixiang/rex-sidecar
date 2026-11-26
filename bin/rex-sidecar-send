@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+
+[ $# -gt 0 ] || exit 0
+root=${REX_SIDECAR_ROOT:-$PWD}
+main=${REX_SIDECAR_MAIN_BLOCK:-}
+
+text=""
+for f in "$@"; do
+  case $f in
+    "$root"/*) f=${f#"$root"/} ;;
+  esac
+  text="$text@$f "
+done
+
+printf %s "$text" | pbcopy 2>/dev/null || true
+
+if [ -n "$main" ] && rex block inspect ${REX_SESSION:+-s "$REX_SESSION"} "$main" >/dev/null 2>&1; then
+  rex send ${REX_SESSION:+-s "$REX_SESSION"} -b "$main" -- "$text" >/dev/null
+  echo "sent to agent: $text"
+else
+  echo "copied: $text"
+fi
